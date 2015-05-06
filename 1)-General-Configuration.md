@@ -441,9 +441,4 @@ In our case the mountpoint is the directory `/ceph-fs` that we create with
 
 `sudo mkdir /ceph-fs`
 
-Note: configure the mount in /etc/fstab:
-<pre>
-#ceph-fuse
-id=admin  /ceph-fs  fuse.ceph defaults 0 0
-</pre>
     
