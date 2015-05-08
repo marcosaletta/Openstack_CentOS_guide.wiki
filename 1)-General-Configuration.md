@@ -311,7 +311,7 @@ On the admin node, into the working directory, for every future OSD node list th
 
 `$ ceph-deploy disk list node02`
 
-`ceph-deploy disk list node03`
+`$ ceph-deploy disk list node03`
 
     
 **NOTE** As first instance, as also suggested in [Ceph-Preflight](http://ceph.com/docs/master/start/quick-start-preflight/), it's easiest to use a directory instead of a full volume for the `OSD` daemons. The description of how to use a full volume is shown below.  
@@ -364,13 +364,13 @@ Check the size replica with:
 
 If the size is not set on 2 and min_size is not set on value 1 do the following commands to set replica 2 for each pool and min_size (minimum amount of active PG to do r/w operations):
 
-`     ceph osd pool set data size 2`
+`$ ceph osd pool set data size 2`
 
-`     ceph osd pool set metadata size 2`
+`$ ceph osd pool set metadata size 2`
 
-`     ceph osd pool set rbd size 2`
+`$ ceph osd pool set rbd size 2`
 
-`     ceph osd pool set data min_size 1`
+`$ ceph osd pool set data min_size 1`
 
 `     ceph osd pool set metadata min_size 1`
 
@@ -380,21 +380,21 @@ Note: Here, only 2 OSDs have been configured, in two different nodes, with repli
 
 At this point check the cluster status with the following command:
 
-`ceph status`
+`$ ceph status`
 
 If you have a warning like this: "**health HEALTH_WARN 192 pgs stuck unclean**" you have to restart the Ceph OSD daemons, so on every OSD node run:
 
-`sudo restart ceph-osd-all`
+`$ sudo restart ceph-osd-all`
 
 Wait a bit and then check if the status is "active+clean" with the usual `ceph status` command.
 
 Create the MDS, from the admin node run:
 
-`ceph-deploy mds create node01`
+`$ ceph-deploy mds create node01`
 
 Now check if the MDS has been deployed correctly:
 
-`ceph mds dump`
+`$ ceph mds dump`
 
 Ceph prepares some default storage pools named "rbd", "data" and "metadata". You have to indicate the proper number of placement group to use for every pool.
 To compute a good amount of placement group for one pool use the following formula (**NOTE: #replica is the desired number of replicas for one pool**):
@@ -403,42 +403,42 @@ To compute a good amount of placement group for one pool use the following formu
 
 Round the result to the next power of 2: in our case will be (2*100)/2 = 100, rounded to 128. So run the following commands from the admin node to set the right amount of placement groups for the default pools (**NOTE: you also have to indicate for each pool how many available placement groups to use for storing purposes setting the pgp_num variable**). **Usually the creation of new PGs needs time, therefore wait a bit if you receive some error messages**:
 
-`ceph osd pool set data pg_num 128`
+`$ ceph osd pool set data pg_num 128`
 
-`ceph osd pool set data pgp_num 128`
+`$ ceph osd pool set data pgp_num 128`
 
-`ceph osd pool set metadata pg_num 128`
+`$ ceph osd pool set metadata pg_num 128`
 
-`ceph osd pool set metadata pgp_num 128`
+`$ ceph osd pool set metadata pgp_num 128`
 
-`ceph osd pool set rbd pg_num 128`
+`$ ceph osd pool set rbd pg_num 128`
 
-`ceph osd pool set rbd pgp_num 128`
+`$ ceph osd pool set rbd pgp_num 128`
 
 Finally check the cluster status:
 
-`ceph status`
+`$ ceph status`
 
 If it's "active+clean" you can start using your new ceph cluster, otherwise is preferable to debug and get the active+clean status. 
 
 To try to store one file into "data" pool use a command like this (in this case in our admin node):
 
-`rados put {object-name} {file-path} --pool=data`
+`$ rados put {object-name} {file-path} --pool=data`
 
 Do this command to check if the file has been stored into the pool "data":
 
-`rados ls -p data`
+`$ rados ls -p data`
 
 To install `ceph-fuse`   
-`sudo yum install ceph-fuse.x86_64`  
+`$ sudo yum install ceph-fuse.x86_64`  
  
 and then mount it, running:
 
-`ceph-fuse -m {monitor_hostname:6789} {mount_point_path}`
+`$ ceph-fuse -m {monitor_hostname:6789} {mount_point_path}`
 
 Note that the `mount_point_path` must exist before you can mount the ceph filesystem.
 In our case the mountpoint is the directory `/ceph-fs` that we create with
 
-`sudo mkdir /ceph-fs`
+`$ sudo mkdir /ceph-fs`
 
     
