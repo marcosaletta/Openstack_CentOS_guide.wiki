@@ -135,7 +135,7 @@ $ sudo yum update
 ### Step 3: Install the MySQL Python library
 On all nodes other than the controller node, install the MySQL Python library:
 ```    
-sudo yum install MySQL-python.x86_64
+$ sudo yum install MySQL-python.x86_64
 ```
 
 ### Step 4: Install Openstack Packages on all nodes  
